@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2026 by anonymous (http://jsbin.com/baqatirifu/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rússia Counter</title>
+<style>
+:root{
+  --bg:#f2f2f2; --card:#fff; --accent:#4caf50; --text:#111; --border:#bbb;
+}
+body{margin:0;padding:12px;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);}
+h1{text-align:center;margin:10px 0 16px;font-size:1.6rem;}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+table{width:100%;border-collapse:collapse;font-size:1rem;}
+th,td{padding:8px;text-align:center;border-bottom:1px solid var(--border);}
+.value{font-weight:bold;}
+button{padding:8px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-weight:bold;cursor:pointer;}
+#animBody td{transition: all 0.2s ease;}
+</style>
+</head>
+<body>
+
+<h1>🇷🇺 Rússia Counter</h1>
+
+<div class="card" style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Nome</th><th>Total</th><th>Ganho/seg</th></tr>
+    </thead>
+    <tbody id="animBody"></tbody>
+  </table>
+</div>
+
+<script>
+// Lista de países
+let paises = [
+  {nome:"Brasil", total:0, ganho:0, cor:"#3b88c3"},
+  {nome:"China", total:0, ganho:0, cor:"#de2910"}
+];
+
+// Função para atualizar ganhos de comando
+function aplicarComando(cmd){
+  let val, pais;
+  if(cmd.startsWith("+")){
+    pais = cmd.slice(1).trim();
+    val = 50 * (0.8 + Math.random()*0.4); // 20% variação
+  } else if(cmd.startsWith("-")){
+    pais = cmd.slice(1).trim();
+    val = -20; // diminui 20 fixo
+  }
+  const p = paises.find(x=>x.nome.toLowerCase()===pais.toLowerCase());
+  if(p){
+    p.ganho += val;
+  }
+}
+
+// Simulação de Nightbot (substitua por URL fetch no Nightbot real)
+// exemplo: aplicarComando('+Brasil'); aplicarComando('-China');
+
+// Atualização da animação suave
+setInterval(()=>{
+  paises.forEach(p=>{
+    // Animação contínua
+    let diff = p.ganho / 100; // smooth 100 frames
+    p.total += diff;
+    p.ganho -= diff;
+  });
+  renderAnim();
+},50); // 20 frames por segundo
+
+// Renderiza tabela
+function renderAnim(){
+  const tb = document.getElementById("animBody");
+  tb.innerHTML = "";
+  paises.forEach((p,i)=>{
+    tb.innerHTML += `
+      <tr>
+        <td>${i+1}</td>
+        <td style="color:${p.cor}">${p.nome}</td>
+        <td class="value">${Math.round(p.total).toLocaleString()}</td>
+        <td class="value" style="color:${p.ganho>=0?'green':'red'}">
+          ${p.ganho>=0?'+':'-'}${Math.round(Math.abs(p.ganho))}
+        </td>
+      </tr>
+    `;
+  });
+}
+
+// Exemplo de teste
+// setTimeout(()=>aplicarComando("+Brasil"),1000);
+// setTimeout(()=>aplicarComando("+China"),3000);
+// setTimeout(()=>aplicarComando("-Brasil"),5000);
+</script>
+</body>
+</html>
